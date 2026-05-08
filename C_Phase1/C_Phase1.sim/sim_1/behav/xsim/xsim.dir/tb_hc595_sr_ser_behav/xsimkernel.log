@@ -1,0 +1,4 @@
+Running: xsim.dir/tb_hc595_sr_ser_behav/xsimk.exe -simmode gui -wdb tb_hc595_sr_ser_behav.wdb -simrunnum 0 -socket 62759
+Design successfully loaded
+Design Loading Memory Usage: 9460 KB (Peak: 9460 KB)
+Design Loading CPU Usage: 77 ms

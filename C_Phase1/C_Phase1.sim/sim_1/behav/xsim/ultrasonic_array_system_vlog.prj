@@ -1,0 +1,15 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"../../../../C_Phase1.srcs/sources_1/new/adc_audio_sampler.v" \
+"../../../../C_Phase1.srcs/sources_1/new/array_driver_5x5.v" \
+"../../../../C_Phase1.srcs/sources_1/new/carrier_generator_40k.v" \
+"../../../../C_Phase1.srcs/sources_1/new/dsb_modulator_1k.v" \
+"../../../../C_Phase1.srcs/sources_1/new/hc595_cascade_32bit.v" \
+"../../../../C_Phase1.srcs/sources_1/new/key_mode_ctrl.v" \
+"../../../../C_Phase1.srcs/sources_1/new/ultrasonic_array_system.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

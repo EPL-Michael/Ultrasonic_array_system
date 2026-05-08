@@ -1,0 +1,110 @@
+Vivado Simulator 2019.1
+Time resolution is 1 ps
+  [TIMING] RCLK pulse width = 0.0 ns
+  [STATS] Transfer time = 0.0 ns
+  [STATS] Data rate = inf Mbps
+
+========================================
+  74HC595 Parallel Driver Test Start
+========================================
+
+Test 1: All 1s (25-channel synchronous drive)
+Expected: sr_ser[3:0] = 4'b1111 for first 7 bits, then varied
+  [230000] Transfer started
+  [310000] SRCLK rising, bit 0: sr_ser=0000
+  [510000] SRCLK rising, bit 1: sr_ser=0111
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [710000] SRCLK rising, bit 2: sr_ser=0111
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [910000] SRCLK rising, bit 3: sr_ser=0111
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [1110000] SRCLK rising, bit 4: sr_ser=0111
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [1310000] SRCLK rising, bit 5: sr_ser=0111
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [1510000] SRCLK rising, bit 6: sr_ser=0111
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [1710000] SRCLK rising, bit 7: sr_ser=0111
+  --> Captured bytes: [3]=0x00 [2]=0x7f [1]=0x7f [0]=0x7f
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [TIMING] RCLK pulse width = 100.0 ns
+  [1950000] Transfer completed
+  Expected data: 0xffffff80
+  Bit-by-bit capture:
+    Bit 7: sr_ser[3:0] = 0111
+    Bit 6: sr_ser[3:0] = 0111
+    Bit 5: sr_ser[3:0] = 0111
+    Bit 4: sr_ser[3:0] = 0111
+    Bit 3: sr_ser[3:0] = 0111
+    Bit 2: sr_ser[3:0] = 0111
+    Bit 1: sr_ser[3:0] = 0111
+    Bit 0: sr_ser[3:0] = 1111
+  [STATS] Transfer time = 1740.0 ns
+  [STATS] Data rate = 18.39 Mbps
+
+Test 2: Only T25 active (single transducer)
+Expected: sr_ser[3]=1 at bit7, others=0
+  [2470000] Transfer started
+  [2550000] SRCLK rising, bit 0: sr_ser=0111
+  [TIMING] SRCLK period = 840.0 ns (1.19 MHz)
+  [2750000] SRCLK rising, bit 1: sr_ser=0000
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [2950000] SRCLK rising, bit 2: sr_ser=0000
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [3150000] SRCLK rising, bit 3: sr_ser=0000
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [3350000] SRCLK rising, bit 4: sr_ser=0000
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [3550000] SRCLK rising, bit 5: sr_ser=0000
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [3750000] SRCLK rising, bit 6: sr_ser=0000
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [3950000] SRCLK rising, bit 7: sr_ser=0000
+  --> Captured bytes: [3]=0x00 [2]=0x80 [1]=0x80 [0]=0x80
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [TIMING] RCLK pulse width = 100.0 ns
+  [4190000] Transfer completed
+  Expected data: 0x00000080
+  Bit-by-bit capture:
+    Bit 7: sr_ser[3:0] = 0000
+    Bit 6: sr_ser[3:0] = 0000
+    Bit 5: sr_ser[3:0] = 0000
+    Bit 4: sr_ser[3:0] = 0000
+    Bit 3: sr_ser[3:0] = 0000
+    Bit 2: sr_ser[3:0] = 0000
+    Bit 1: sr_ser[3:0] = 0000
+    Bit 0: sr_ser[3:0] = 1000
+  [STATS] Transfer time = 1740.0 ns
+  [STATS] Data rate = 18.39 Mbps
+
+Test 3: Alternating pattern
+  [4710000] Transfer started
+  [4790000] SRCLK rising, bit 0: sr_ser=0000
+  [TIMING] SRCLK period = 840.0 ns (1.19 MHz)
+  [4990000] SRCLK rising, bit 1: sr_ser=0010
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [5190000] SRCLK rising, bit 2: sr_ser=0101
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [5390000] SRCLK rising, bit 3: sr_ser=0010
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [5590000] SRCLK rising, bit 4: sr_ser=0101
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [5790000] SRCLK rising, bit 5: sr_ser=0010
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [5990000] SRCLK rising, bit 6: sr_ser=0101
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [6190000] SRCLK rising, bit 7: sr_ser=0010
+  --> Captured bytes: [3]=0x00 [2]=0x2a [1]=0x55 [0]=0x2a
+  [TIMING] SRCLK period = 200.0 ns (5.00 MHz)
+  [TIMING] RCLK pulse width = 100.0 ns
+  [6430000] Transfer completed
+  Expected data: 0xaa55aa80
+  Bit-by-bit capture:
+    Bit 7: sr_ser[3:0] = 0010
+    Bit 6: sr_ser[3:0] = 0101
+    Bit 5: sr_ser[3:0] = 0010
+    Bit 4: sr_ser[3:0] = 0101
+    Bit 3: sr_ser[3:0] = 0010
+    Bit 2: sr_ser[3:0] = 0101
+    Bit 1: sr_ser[3:0] = 0010
+    Bit 0: sr_ser[3:0]

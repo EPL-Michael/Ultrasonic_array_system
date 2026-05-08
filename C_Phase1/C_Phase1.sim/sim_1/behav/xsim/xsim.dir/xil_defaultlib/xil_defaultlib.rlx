@@ -1,0 +1,13 @@
+0.6
+2019.1
+May 24 2019
+15:06:07
+D:/C_topic/C_Phase1/C_Phase1.sim/sim_1/behav/xsim/glbl.v,1558713910,verilog,,,,glbl,,,,,,,,
+D:/C_topic/C_Phase1/C_Phase1.srcs/sim_1/new/tb_hc595_sr_ser.v,1778056825,verilog,,,,tb_hc595_sr_ser,,,,,,,,
+D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/adc_audio_sampler.v,1777982835,verilog,,D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/array_driver_5x5.v,,adc_audio_sampler,,,,,,,,
+D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/array_driver_5x5.v,1777986712,verilog,,D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/carrier_generator_40k.v,,array_driver_5x5,,,,,,,,
+D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/carrier_generator_40k.v,1778051659,verilog,,D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/dsb_modulator_1k.v,,carrier_generator_40k,,,,,,,,
+D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/dsb_modulator_1k.v,1777986837,verilog,,D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/hc595_cascade_32bit.v,,dsb_modulator_1k,,,,,,,,
+D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/hc595_cascade_32bit.v,1777986727,verilog,,D:/C_topic/C_Phase1/C_Phase1.srcs/sim_1/new/tb_hc595_sr_ser.v,,hc595_parallel_32bit,,,,,,,,
+D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/key_mode_ctrl.v,1777987047,verilog,,D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/ultrasonic_array_system.v,,key_mode_ctrl,,,,,,,,
+D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/ultrasonic_array_system.v,1778051684,verilog,,,,ultrasonic_array_system,,,,,,,,

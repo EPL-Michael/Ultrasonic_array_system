@@ -1,0 +1,14 @@
+Vivado Simulator 2019.1
+Copyright 1986-1999, 2001-2019 Xilinx, Inc. All Rights Reserved.
+Running: D:/Vivado/Vivado/2019.1/bin/unwrapped/win64.o/xelab.exe -wto c8f6714cb9744a4789f1a314ca442e11 --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_hc595_sr_ser_behav xil_defaultlib.tb_hc595_sr_ser xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/hc595_cascade_32bit.v" Line 18. Module hc595_parallel_32bit doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.hc595_parallel_32bit
+Compiling module xil_defaultlib.tb_hc595_sr_ser
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_hc595_sr_ser_behav

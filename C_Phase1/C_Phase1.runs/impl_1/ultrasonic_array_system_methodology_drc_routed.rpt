@@ -1,0 +1,56 @@
+Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
+| Date         : Fri May  8 16:34:30 2026
+| Host         : LAPTOP-PFQPC6JK running 64-bit major release  (build 9200)
+| Command      : report_methodology -file ultrasonic_array_system_methodology_drc_routed.rpt -pb ultrasonic_array_system_methodology_drc_routed.pb -rpx ultrasonic_array_system_methodology_drc_routed.rpx
+| Design       : ultrasonic_array_system
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Fully Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+             Max violations: <unlimited>
+             Violations found: 4
++-----------+----------+------------------------------+------------+
+| Rule      | Severity | Description                  | Violations |
++-----------+----------+------------------------------+------------+
+| LUTAR-1   | Warning  | LUT drives async reset alert | 1          |
+| TIMING-16 | Warning  | Large setup violation        | 3          |
++-----------+----------+------------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+LUTAR-1#1 Warning
+LUT drives async reset alert  
+LUT cell u_adc/FSM_onehot_state[4]_i_3, with 2 or more inputs, drives asynchronous preset/clear pin(s) adc_sample_cnt_reg[0]/CLR, adc_sample_cnt_reg[10]/CLR, adc_sample_cnt_reg[11]/CLR, adc_sample_cnt_reg[12]/CLR, adc_sample_cnt_reg[13]/CLR, adc_sample_cnt_reg[1]/CLR, adc_sample_cnt_reg[2]/CLR, adc_sample_cnt_reg[3]/CLR, adc_sample_cnt_reg[4]/CLR, adc_sample_cnt_reg[5]/CLR, adc_sample_cnt_reg[6]/CLR, adc_sample_cnt_reg[7]/CLR, adc_sample_cnt_reg[8]/CLR, adc_sample_cnt_reg[9]/CLR, adc_sample_pulse_reg/CLR (the first 15 of 178 listed). The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
+Related violations: <none>
+
+TIMING-16#1 Warning
+Large setup violation  
+There is a large setup violation of -11.320 ns between u_key_mode/work_mode_reg[0]/C (clocked by sys_clk) and mode_led[0] (clocked by sys_clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#2 Warning
+Large setup violation  
+There is a large setup violation of -11.651 ns between u_key_mode/work_mode_reg[1]/C (clocked by sys_clk) and mode_led[1] (clocked by sys_clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#3 Warning
+Large setup violation  
+There is a large setup violation of -32.627 ns between key_mode (clocked by sys_clk) and u_key_mode/key_sync0_reg/D (clocked by sys_clk). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+

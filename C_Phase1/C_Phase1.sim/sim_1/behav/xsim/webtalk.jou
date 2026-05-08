@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Webtalk v2019.1 (64-bit)
+# SW Build 2552052 on Fri May 24 14:49:42 MDT 2019
+# IP Build 2548770 on Fri May 24 18:01:18 MDT 2019
+# Start of session at: Wed May  6 16:53:46 2026
+# Process ID: 39472
+# Current directory: D:/C_topic/C_Phase1/C_Phase1.sim/sim_1/behav/xsim
+# Command line: wbtcv.exe -mode batch -source D:/C_topic/C_Phase1/C_Phase1.sim/sim_1/behav/xsim/xsim.dir/tb_hc595_sr_ser_behav/webtalk/xsim_webtalk.tcl -notrace
+# Log file: D:/C_topic/C_Phase1/C_Phase1.sim/sim_1/behav/xsim/webtalk.log
+# Journal file: D:/C_topic/C_Phase1/C_Phase1.sim/sim_1/behav/xsim\webtalk.jou
+#-----------------------------------------------------------
+source D:/C_topic/C_Phase1/C_Phase1.sim/sim_1/behav/xsim/xsim.dir/tb_hc595_sr_ser_behav/webtalk/xsim_webtalk.tcl -notrace

@@ -24,20 +24,22 @@ create_project -in_memory -part xc7z020clg400-2
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
-set_property webtalk.parent_dir D:/C_topic/C_Phase1/C_Phase1.cache/wt [current_project]
-set_property parent.project_path D:/C_topic/C_Phase1/C_Phase1.xpr [current_project]
+set_property webtalk.parent_dir C:/Users/EPL/Desktop/C_Phase1/C_Phase1.cache/wt [current_project]
+set_property parent.project_path C:/Users/EPL/Desktop/C_Phase1/C_Phase1.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
-set_property ip_output_repo d:/C_topic/C_Phase1/C_Phase1.cache/ip [current_project]
+set_property ip_output_repo c:/Users/EPL/Desktop/C_Phase1/C_Phase1.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 read_verilog -library xil_defaultlib {
-  D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/adc_audio_sampler.v
-  D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/array_driver_5x5.v
-  D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/carrier_generator_40k.v
-  D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/dsb_modulator_1k.v
-  D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/hc595_cascade_32bit.v
-  D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/key_mode_ctrl.v
-  D:/C_topic/C_Phase1/C_Phase1.srcs/sources_1/new/ultrasonic_array_system.v
+  C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/sources_1/new/adc_audio_sampler.v
+  C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/sources_1/new/array_driver_5x5.v
+  C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/sources_1/new/audio_pdm_modulator.v
+  C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/sources_1/new/carrier_generator_40k.v
+  C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/sources_1/new/dsb_modulator_1k.v
+  C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/sources_1/new/hc595_cascade_32bit.v
+  C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/sources_1/new/key_mode_ctrl.v
+  C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/sources_1/new/key_phase_duty_ctrl.v
+  C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/sources_1/new/ultrasonic_array_system.v
 }
 # Mark all dcp files as not used in implementation to prevent them from being
 # stitched into the results of this synthesis run. Any black boxes in the
@@ -47,8 +49,8 @@ read_verilog -library xil_defaultlib {
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc D:/C_topic/C_Phase1/C_Phase1.srcs/constrs_1/new/ultrasonic_array_system.xdc
-set_property used_in_implementation false [get_files D:/C_topic/C_Phase1/C_Phase1.srcs/constrs_1/new/ultrasonic_array_system.xdc]
+read_xdc C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/constrs_1/new/ultrasonic_array_system.xdc
+set_property used_in_implementation false [get_files C:/Users/EPL/Desktop/C_Phase1/C_Phase1.srcs/constrs_1/new/ultrasonic_array_system.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
 close [open __synthesis_is_running__ w]

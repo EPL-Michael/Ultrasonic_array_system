@@ -22,6 +22,11 @@ set_property IOSTANDARD LVCMOS33 [get_ports rst_n]
 set_property PACKAGE_PIN T19 [get_ports key_mode]
 set_property IOSTANDARD LVCMOS33 [get_ports key_mode]
 
+set_property PACKAGE_PIN J15 [get_ports key_phase]
+set_property IOSTANDARD LVCMOS33 [get_ports key_phase]
+set_property PACKAGE_PIN B19 [get_ports key_duty]
+set_property IOSTANDARD LVCMOS33 [get_ports key_duty]
+
 # ------------------------------------------------------------
 # 3. 74HC595接口（4片并联）
 # ------------------------------------------------------------

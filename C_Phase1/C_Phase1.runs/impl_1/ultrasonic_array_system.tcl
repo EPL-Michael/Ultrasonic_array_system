@@ -68,7 +68,7 @@ set rc [catch {
   set_param chipscope.maxJobs 3
   set_param xicom.use_bs_reader 1
   open_checkpoint ultrasonic_array_system_routed.dcp
-  set_property webtalk.parent_dir D:/C_topic/C_Phase1/C_Phase1.cache/wt [current_project]
+  set_property webtalk.parent_dir C:/Users/EPL/Desktop/C_Phase1/C_Phase1.cache/wt [current_project]
   catch { write_mem_info -force ultrasonic_array_system.mmi }
   write_bitstream -force ultrasonic_array_system.bit 
   catch {write_debug_probes -quiet -force ultrasonic_array_system}

@@ -29,6 +29,9 @@ module ultrasonic_array_system (
 
     // 按键输入(低电平有效)
     input  wire        key_mode,     // 模式切换按键
+    
+    input  wire        key_phase,    // 相位调节按键
+    input  wire        key_duty,     // 占空比调节按键
 
     // 74HC595并联接口(4片共用控制线，4路独立数据线)
     output wire [3:0]  sr_ser,       // 4路并联串行数据输出
@@ -51,39 +54,67 @@ module ultrasonic_array_system (
     // ==========================================================
     
     // 相位控制: 0~31，每步11.25°，此处默认0°(同相)
-    localparam PHASE_CTRL = 5'd0;    // 可修改为0~31任意值
+//    localparam PHASE_CTRL = 5'd0;    // 可修改为0~31任意值
     
     // 占空比控制: 0~255对应0~100%，此处默认50%占空比
-    localparam DUTY_CTRL  = 8'd192;  // 128对应50%，可修改为0~255
+//    localparam DUTY_CTRL  = 8'd192;  // 128对应50%，可修改为0~255
 
     // ==========================================================
     // 内部信号声明
     // ==========================================================
 
     // 工作模式
-    wire [1:0]  work_mode;
+//    wire [1:0]  work_mode;
+    
+//    wire [4:0] phase_ctrl;
+//    wire [7:0] duty_ctrl;
 
-    // 载波与DSB信号
-    wire        carrier_out;
-    wire        dsb_out;
+//    // 载波与DSB信号
+//    wire        carrier_out;
+//    wire        dsb_out;
 
-    // ADC采样数据
-    wire [7:0]  audio_data;
-    wire        audio_valid;
+//    // ADC采样数据
+//    wire [7:0]  audio_data;
+//    wire        audio_valid;
 
-    // ADC采样脉冲(8kHz)
-    localparam ADC_SAMPLE_DIV = 16'd6250;  // 50MHz / 8kHz = 6250
-    reg  [15:0] adc_sample_cnt;
-    reg         adc_sample_pulse;
+//    // ADC采样脉冲(8kHz)
+//    localparam ADC_SAMPLE_DIV = 16'd6250;  // 50MHz / 8kHz = 6250
+//    reg  [15:0] adc_sample_cnt;
+//    reg         adc_sample_pulse;
 
-    // 阵列驱动信号(25路)
-    wire [24:0] array_output;
-    wire        update_trigger;
+//    // 阵列驱动信号(25路)
+//    wire [24:0] array_output;
+//    wire        update_trigger;
 
-    // 595驱动数据
-    reg  [31:0] hc595_data;
-    reg         hc595_valid;
-    wire        hc595_busy;
+//    // 595驱动数据
+//    reg  [31:0] hc595_data;
+//    reg         hc595_valid;
+//    wire        hc595_busy;
+
+// ==========================================================
+// 内部信号声明
+// ==========================================================
+wire [1:0]  work_mode;
+wire [4:0]  phase_ctrl;
+wire [7:0]  duty_ctrl;
+
+wire        carrier_out;
+wire        dsb_out;
+wire        ext_audio_mod_out;
+
+wire [7:0]  audio_data;
+wire        audio_valid;
+
+localparam ADC_SAMPLE_DIV = 16'd6250;
+reg  [15:0] adc_sample_cnt;
+reg         adc_sample_pulse;
+
+wire [24:0] array_output;
+wire        update_trigger;
+
+reg  [31:0] hc595_data;
+reg         hc595_valid;
+wire        hc595_busy;
 
     // ==========================================================
     // 按键模式切换
@@ -103,8 +134,8 @@ module ultrasonic_array_system (
         .clk         (clk),
         .rst_n       (rst_n),
         .enable      (1'b1),
-        .phase_ctrl  (PHASE_CTRL),   // 使用内部参数
-        .duty_ctrl   (DUTY_CTRL),    // 使用内部参数
+        .phase_ctrl  (phase_ctrl),   // 使用内部参数
+        .duty_ctrl   (duty_ctrl),    // 使用内部参数
         .carrier_out (carrier_out)
     );
 
@@ -113,41 +144,102 @@ module ultrasonic_array_system (
     // enable=1: 内部1kHz正弦LUT(任务3)
     // enable=0: 外部audio_in(任务4)
     // ==========================================================
-    dsb_modulator_1k u_dsb (
-        .clk        (clk),
-        .rst_n      (rst_n),
-        .enable     (work_mode == 2'b10),
-        .carrier_in (carrier_out),
-        .audio_in   (audio_data),
-        .dsb_out    (dsb_out)
-    );
+//    dsb_modulator_1k u_dsb (
+//        .clk        (clk),
+//        .rst_n      (rst_n),
+//        .enable     (work_mode == 2'b10),
+//        .carrier_in (carrier_out),
+//        .audio_in   (audio_data),
+//        .dsb_out    (dsb_out)
+//    );
+
+// ==========================================================
+// DSB调制器：模式10内部测试用
+// ==========================================================
+dsb_modulator_1k u_dsb (
+    .clk        (clk),
+    .rst_n      (rst_n),
+    .enable     (work_mode == 2'b10),
+    .carrier_in (carrier_out),
+    .audio_in   (audio_data),
+    .dsb_out    (dsb_out)
+);
 
     // ==========================================================
     // XCS7478 ADC采样器(任务4使用)
     // ==========================================================
-    adc_audio_sampler u_adc (
-        .clk          (clk),
-        .rst_n        (rst_n),
-        .sample_pulse (adc_sample_pulse && (work_mode == 2'b11)),
-        .adc_cs_n     (adc_cs_n),
-        .adc_sclk     (adc_sclk),
-        .adc_sdata    (adc_sdata),
-        .audio_data   (audio_data),
-        .audio_valid  (audio_valid)
-    );
+//    adc_audio_sampler u_adc (
+//        .clk          (clk),
+//        .rst_n        (rst_n),
+//        .sample_pulse (adc_sample_pulse && (work_mode == 2'b11)),
+//        .adc_cs_n     (adc_cs_n),
+//        .adc_sclk     (adc_sclk),
+//        .adc_sdata    (adc_sdata),
+//        .audio_data   (audio_data),
+//        .audio_valid  (audio_valid)
+//    );
+
+// ==========================================================
+// ADC采样
+// ==========================================================
+adc_audio_sampler u_adc (
+    .clk          (clk),
+    .rst_n        (rst_n),
+    .sample_pulse (adc_sample_pulse && (work_mode == 2'b11)),
+    .adc_cs_n     (adc_cs_n),
+    .adc_sclk     (adc_sclk),
+    .adc_sdata    (adc_sdata),
+    .audio_data   (audio_data),
+    .audio_valid  (audio_valid)
+);
+
+// ==========================================================
+// 模式11：外部ADC音频PWM包络调制
+// ==========================================================
+//audio_pwm_modulator u_audio_pwm (
+//    .clk        (clk),
+//    .rst_n      (rst_n),
+//    .audio_valid(audio_valid),
+//    .audio_in   (audio_data),
+//    .carrier_in (carrier_out),
+//    .mod_out    (ext_audio_mod_out)
+//);
+
+audio_pdm_modulator u_audio_pdm (
+    .clk        (clk),
+    .rst_n      (rst_n),
+    .audio_valid(audio_valid),
+    .audio_in   (audio_data),
+    .carrier_in (carrier_out),
+    .mod_out    (ext_audio_mod_out)
+);
 
     // ==========================================================
     // 阵列驱动控制(25路输出)
     // ==========================================================
-    array_driver_5x5 u_array (
-        .clk           (clk),
-        .rst_n         (rst_n),
-        .work_mode     (work_mode),
-        .carrier_in    (carrier_out),
-        .dsb_in        (dsb_out),
-        .array_output  (array_output),
-        .update_trigger(update_trigger)
-    );
+//    array_driver_5x5 u_array (
+//        .clk           (clk),
+//        .rst_n         (rst_n),
+//        .work_mode     (work_mode),
+//        .carrier_in    (carrier_out),
+//        .dsb_in        (dsb_out),
+//        .array_output  (array_output),
+//        .update_trigger(update_trigger)
+//    );
+
+// ==========================================================
+// 阵列输出驱动
+// ==========================================================
+array_driver_5x5 u_array (
+    .clk             (clk),
+    .rst_n           (rst_n),
+    .work_mode       (work_mode),
+    .carrier_in      (carrier_out),
+    .dsb_in          (dsb_out),
+    .ext_audio_mod_in(ext_audio_mod_out),
+    .array_output    (array_output),
+    .update_trigger  (update_trigger)
+);
 
     // ==========================================================
     // 74HC595并联驱动器
@@ -165,6 +257,18 @@ module ultrasonic_array_system (
         .busy       (hc595_busy)
     );
 
+        // ==========================================================
+    // 相位/占空比按键控制
+    // ==========================================================
+    key_phase_duty_ctrl u_key_phase_duty (
+        .clk        (clk),
+        .rst_n      (rst_n),
+        .key_phase  (key_phase),
+        .key_duty   (key_duty),
+        .phase_ctrl (phase_ctrl),
+        .duty_ctrl  (duty_ctrl)
+    );
+    
     // ==========================================================
     // 595数据拼装
     //

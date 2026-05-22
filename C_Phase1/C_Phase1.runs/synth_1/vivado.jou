@@ -2,11 +2,11 @@
 # Vivado v2019.1 (64-bit)
 # SW Build 2552052 on Fri May 24 14:49:42 MDT 2019
 # IP Build 2548770 on Fri May 24 18:01:18 MDT 2019
-# Start of session at: Fri May  8 16:31:10 2026
-# Process ID: 27680
-# Current directory: D:/C_topic/C_Phase1/C_Phase1.runs/synth_1
+# Start of session at: Thu May 21 19:50:07 2026
+# Process ID: 34984
+# Current directory: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
 # Command line: vivado.exe -log ultrasonic_array_system.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source ultrasonic_array_system.tcl
-# Log file: D:/C_topic/C_Phase1/C_Phase1.runs/synth_1/ultrasonic_array_system.vds
-# Journal file: D:/C_topic/C_Phase1/C_Phase1.runs/synth_1\vivado.jou
+# Log file: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/ultrasonic_array_system.vds
+# Journal file: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1\vivado.jou
 #-----------------------------------------------------------
 source ultrasonic_array_system.tcl -notrace

@@ -1,0 +1,279 @@
+#-----------------------------------------------------------
+# Vivado v2019.1 (64-bit)
+# SW Build 2552052 on Fri May 24 14:49:42 MDT 2019
+# IP Build 2548770 on Fri May 24 18:01:18 MDT 2019
+# Start of session at: Thu May 21 17:30:49 2026
+# Process ID: 2656
+# Current directory: C:/Users/EPL/Desktop/C_Phase1
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent25580 C:\Users\EPL\Desktop\C_Phase1\C_Phase1.xpr
+# Log file: C:/Users/EPL/Desktop/C_Phase1/vivado.log
+# Journal file: C:/Users/EPL/Desktop/C_Phase1\vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/EPL/Desktop/C_Phase1/C_Phase1.xpr
+INFO: [Project 1-313] Project file moved from 'D:/C_topic/C_Phase1' since last save.
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Vivado/Vivado/2019.1/data/ip'.
+open_project: Time (s): cpu = 00:00:11 ; elapsed = 00:00:05 . Memory (MB): peak = 815.012 ; gain = 155.762
+update_compile_order -fileset sources_1
+reset_run synth_1
+launch_runs synth_1 -jobs 4
+[Thu May 21 17:32:40 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+reset_run synth_1
+launch_runs synth_1 -jobs 4
+[Thu May 21 18:26:12 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+launch_runs impl_1 -jobs 4
+[Thu May 21 18:27:17 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+[Thu May 21 18:31:23 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+open_hw
+connect_hw_server
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2019.1
+  **** Build date : May 24 2019 at 15:13:31
+    ** Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+
+
+connect_hw_server: Time (s): cpu = 00:00:01 ; elapsed = 00:00:07 . Memory (MB): peak = 832.086 ; gain = 14.453
+open_hw_target
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210241312973
+open_hw_target: Time (s): cpu = 00:00:03 ; elapsed = 00:00:06 . Memory (MB): peak = 1927.766 ; gain = 1095.680
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+current_hw_device [get_hw_devices xc7z020_1]
+refresh_hw_device -update_hw_probes false [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1435] Device xc7z020 (JTAG device index = 1) is not programmed (DONE status = 0).
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+undo
+INFO: [Common 17-17] undo 'set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]'
+undo
+INFO: [Common 17-17] undo 'set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]'
+undo
+INFO: [Common 17-17] undo 'set_property PROBES.FILE {} [get_hw_devices xc7z020_1]'
+redo
+INFO: [Common 17-16] redo 'set_property PROBES.FILE {} [get_hw_devices xc7z020_1]'
+redo
+INFO: [Common 17-16] redo 'set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]'
+redo
+INFO: [Common 17-16] redo 'set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]'
+ERROR: [Labtoolstcl 44-513] HW Target shutdown. Closing target: localhost:3121/xilinx_tcf/Digilent/210241312973
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210241312973
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 18:37:51 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+ERROR: [Labtoolstcl 44-513] HW Target shutdown. Closing target: localhost:3121/xilinx_tcf/Digilent/210241312973
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210241312973
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
+launch_runs impl_1 -jobs 4
+[Thu May 21 18:41:27 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+[Thu May 21 18:44:43 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+ERROR: [Labtoolstcl 44-513] HW Target shutdown. Closing target: localhost:3121/xilinx_tcf/Digilent/210241312973
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210241312973
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 18:50:44 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+launch_runs impl_1 -jobs 4
+[Thu May 21 18:52:25 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+[Thu May 21 18:54:02 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 18:59:24 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+ERROR: [Labtoolstcl 44-513] HW Target shutdown. Closing target: localhost:3121/xilinx_tcf/Digilent/210241312973
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210241312973
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
+launch_runs impl_1 -jobs 4
+[Thu May 21 19:00:20 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+[Thu May 21 19:03:04 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 19:11:32 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+launch_runs impl_1 -jobs 4
+[Thu May 21 19:12:48 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+[Thu May 21 19:14:19 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 19:26:52 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 19:28:12 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 19:29:52 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+launch_runs impl_1 -jobs 4
+[Thu May 21 19:30:36 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+[Thu May 21 19:32:21 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 19:37:17 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+launch_runs impl_1 -jobs 4
+[Thu May 21 19:38:24 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+[Thu May 21 19:41:19 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 19:44:57 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+launch_runs impl_1 -jobs 4
+[Thu May 21 19:45:55 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+[Thu May 21 19:47:59 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+reset_run synth_1
+WARNING: [Vivado 12-1017] Problems encountered:
+1. Failed to delete one or more files in run directory C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1
+
+launch_runs synth_1 -jobs 4
+[Thu May 21 19:50:04 2026] Launched synth_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/synth_1/runme.log
+launch_runs impl_1 -jobs 4
+[Thu May 21 19:52:15 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+[Thu May 21 19:54:03 2026] Launched impl_1...
+Run output will be captured here: C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/runme.log
+set_property PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7z020_1]
+set_property PROGRAM.FILE {C:/Users/EPL/Desktop/C_Phase1/C_Phase1.runs/impl_1/ultrasonic_array_system.bit} [get_hw_devices xc7z020_1]
+program_hw_devices [get_hw_devices xc7z020_1]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7z020_1] 0]
+INFO: [Labtools 27-1434] Device xc7z020 (JTAG device index = 1) is programmed with a design that has no supported debug core(s) in it.
+ERROR: [Labtoolstcl 44-513] HW Target shutdown. Closing target: localhost:3121/xilinx_tcf/Digilent/210241312973
+exit
+INFO: [Common 17-206] Exiting Vivado at Fri May 22 22:39:25 2026...
